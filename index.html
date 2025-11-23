@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Texas Edition - Catálogo</title>
+		<link rel="stylesheet" href="css/style.css">
+	</head>
+	<body>
+		
+		<!--  <header class="header">
+			<h1 class="logo">Texas Edition</h1>
+			<input type="text" id="searchBar" placeholder="Buscar produtos...">
+		</header>  -->
+		
+		<header class="header">
+			<h1 class="logo">Texas Edition</h1>
+			<input type="text" id="searchBar" placeholder="Buscar produtos...">
+			<button id="openCartBtn" class="cart-icon">
+				🛒 <span id="cart-count" class="cart-count">0</span>
+			</button>
+		</header>
+		
+		<div class="container">
+			
+			<aside class="sidebar">
+				<h2>Filtros</h2>
+				
+				<h3>Categoria</h3>
+				<label for="filter-camisetas"><input type="checkbox" id="filter-camisetas"> Camisetas</label><br>
+				<label for="filter-bones"><input type="checkbox" id="filter-bones"> Bonés</label><br>
+				
+				<h3>Tamanhos</h3>
+				<label for="filter-p"><input type="checkbox" id="filter-p"> P</label><br>
+				<label for="filter-m"><input type="checkbox" id="filter-m"> M</label><br>
+				<label for="filter-g"><input type="checkbox" id="filter-g"> G</label><br>
+				<label for="filter-gg"><input type="checkbox" id="filter-gg"> GG</label><br>
+			</aside>
+			
+			<main class="catalogo" id="catalogo">
+			</main>
+			
+			<div class="cart-sidebar" id="cart-sidebar">
+				<div class="cart-header">
+					<h3>🛒 Seu Pedido</h3>
+					<span class="close-btn" onclick="toggleCart(false)">&times;</span>
+				</div>
+				
+				<div class="cart-list" id="cart-list">
+					<p class="empty-cart-message">Seu carrinho está vazio.</p>
+				</div>
+				
+				<div class="cart-footer">
+					<p class="cart-total">Total: <span id="cart-total-value">R$ 0,00</span></p>
+					<button id="checkoutBtn" class="checkout-btn" disabled>Finalizar Pedido</button>
+				</div>
+			</div>
+			
+		</div>
+		
+		<div class="modal" id="modal">
+			<div class="modal-content">
+				<span class="close-btn" onclick="fecharModal()">&times;</span> <div class="modal-left">
+					<img id="modalImg" src="" alt="Imagem do Produto">
+				</div>
+				
+				<div class="modal-right">
+					<h2 id="modalTitulo"></h2>
+					<p id="modalPreco"></p>
+					<p id="modalDescricao" class="descricao"></p> <h3>Tamanhos disponíveis</h3>
+					<div class="size-grid">
+						
+						<div class="size-item">
+							<div class="size-box">P</div>
+							<input type="number" min="0" value="0" class="qty-input">
+						</div>
+						
+						<div class="size-item">
+							<div class="size-box">M</div>
+							<input type="number" min="0" value="0" class="qty-input">
+						</div>
+						
+						<div class="size-item">
+							<div class="size-box">G</div>
+							<input type="number" min="0" value="0" class="qty-input">
+						</div>
+						
+						<div class="size-item">
+							<div class="size-box">GG</div>
+							<input type="number" min="0" value="0" class="qty-input">
+						</div>
+						
+					</div>
+					
+					<button class="add-btn" id="addToOrderBtn">Incluir no pedido</button>
+					
+				</div>
+			</div>
+		</div>
+		
+		<script src="js/script.js"></script>
+		
+		<div class="modal" id="checkout-modal">
+			<div class="modal-content checkout-content">
+				<span class="close-btn" onclick="fecharCheckoutModal()">&times;</span>
+				<h2>Finalizar Pedido</h2>
+				<p>Por favor, preencha seus dados para prosseguir com o pedido.</p>
+				
+				<form id="checkout-form">
+					<div class="form-group">
+						<label for="nome">Nome / Razão Social *</label>
+						<input type="text" id="nome" required>
+					</div>
+					<div class="form-group">
+						<label for="cnpj">CNPJ</label>
+						<input type="text" id="cnpj">
+					</div>
+					<div class="form-group">
+						<label for="email">E-mail *</label>
+						<input type="email" id="email" required>
+					</div>
+					
+					<div class="form-group">
+						<label for="endereco">Endereço Completo *</label>
+						<input type="text" id="endereco" placeholder="Rua, Número, Bairro, Cidade, Estado, CEP" required>
+					</div>
+					<div class="form-group">
+						<label for="telefone">Telefone *</label>
+						<input type="tel" id="telefone" required>
+					</div>
+					<div class="form-group">
+						<label for="observacoes">Observações</label>
+						<textarea id="observacoes"></textarea>
+					</div>
+					
+					<button type="submit" class="add-btn">Enviar Pedido (WhatsApp)</button>
+				</form>
+			</div>
+		</div>
+		
+	</body>
+	
+</html>
